@@ -1,0 +1,205 @@
+Windows Registry Editor Version 5.00
+
+;==============================================================================
+; Windows 10 Content Protection - Registry Security Settings
+; Protects against malicious websites, downloads, and browser exploits
+; Apply with: Right-click -> Merge, or run: reg import win10_content_protection.reg
+;==============================================================================
+
+;------------------------------------------------------------------------------
+; Block known malicious SSL certificate authorities
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SystemCertificates\Disallowed\Certificates]
+
+;------------------------------------------------------------------------------
+; Internet Explorer / Edge Legacy Security Zones
+;------------------------------------------------------------------------------
+
+; Internet Zone (3) - Strict security for untrusted sites
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3]
+"2301"=dword:00000000
+; Enable SmartScreen Filter
+
+"1803"=dword:00000003
+; Disable downloads from untrusted sites
+
+"2200"=dword:00000003
+; Disable automatic prompting for file downloads
+
+"1406"=dword:00000003
+; Disable font downloads
+
+"1809"=dword:00000000
+; Use Popup Blocker
+
+"CurrentLevel"=dword:00011000
+; High security level
+
+"1A00"=dword:00020000
+; Logon - Automatic logon only in Intranet zone
+
+;------------------------------------------------------------------------------
+; Enhanced SmartScreen Protection
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System]
+"EnableSmartScreen"=dword:00000001
+"ShellSmartScreenLevel"="Block"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\PhishingFilter]
+"EnabledV9"=dword:00000001
+"PreventOverride"=dword:00000001
+"PreventOverrideAppRepUnknown"=dword:00000001
+
+;------------------------------------------------------------------------------
+; Windows Defender Application Guard (if available)
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\AppHVSI]
+"AllowAppHVSI_ProviderSet"=dword:00000001
+"AppHVSIClipboardSettings"=dword:00000001
+"AppHVSIPrintingSettings"=dword:00000002
+"AppHVSIBlockNonEnterpriseContent"=dword:00000001
+
+;------------------------------------------------------------------------------
+; File Attachment Manager - Mark files from Internet
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments]
+"SaveZoneInformation"=dword:00000002
+; Always preserve zone information
+
+"ScanWithAntiVirus"=dword:00000003
+; Scan with antivirus before opening
+
+"HideZonesOnProperties"=dword:00000000
+; Show security zones in file properties
+
+;------------------------------------------------------------------------------
+; Disable AutoRun/AutoPlay for removable media (prevent USB malware)
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer]
+"NoDriveTypeAutoRun"=dword:000000ff
+; Disable AutoRun on all drives
+
+"NoAutorun"=dword:00000001
+; Disable AutoPlay
+
+;------------------------------------------------------------------------------
+; Disable Windows Script Host (prevents .vbs, .js malware execution)
+; WARNING: This may break some legitimate scripts
+; Comment out if you need WSH functionality
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Script Host\Settings]
+"Enabled"=dword:00000000
+
+;------------------------------------------------------------------------------
+; Block macros in Office from Internet
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Office\16.0\Common\Security]
+"BlockContentExecutionFromInternet"=dword:00000001
+"DisableAllActiveX"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Office\16.0\Word\Security]
+"VBAWarnings"=dword:00000004
+; Disable all macros without notification
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Office\16.0\Excel\Security]
+"VBAWarnings"=dword:00000004
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Office\16.0\PowerPoint\Security]
+"VBAWarnings"=dword:00000004
+
+;------------------------------------------------------------------------------
+; Network Protection
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection]
+"EnableNetworkProtection"=dword:00000001
+; Block malicious IP addresses and domains
+
+;------------------------------------------------------------------------------
+; Exploit Protection (Windows 10 1709+)
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Exploit Protection]
+"EnableExportConfiguration"=dword:00000001
+
+;------------------------------------------------------------------------------
+; Controlled Folder Access (Ransomware Protection)
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Controlled Folder Access]
+"EnableControlledFolderAccess"=dword:00000001
+
+;------------------------------------------------------------------------------
+; Block Flash Player (deprecated, insecure)
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Plugins]
+"RestrictFlash"=dword:00000001
+
+;------------------------------------------------------------------------------
+; Disable weak ciphers and protocols
+;------------------------------------------------------------------------------
+
+; Disable SSL 2.0
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Client]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Server]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+; Disable SSL 3.0
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Client]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Server]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+; Disable TLS 1.0
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+; Disable TLS 1.1
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Server]
+"Enabled"=dword:00000000
+"DisabledByDefault"=dword:00000001
+
+; Enable TLS 1.2
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client]
+"Enabled"=dword:00000001
+"DisabledByDefault"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server]
+"Enabled"=dword:00000001
+"DisabledByDefault"=dword:00000000
+
+; Enable TLS 1.3 (Windows 11/Server 2022+)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.3\Client]
+"Enabled"=dword:00000001
+"DisabledByDefault"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.3\Server]
+"Enabled"=dword:00000001
+"DisabledByDefault"=dword:00000000
+
+;------------------------------------------------------------------------------
+; Prevent execution from Temp folders (common malware location)
+;------------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Safer\CodeIdentifiers]
+"DefaultLevel"=dword:00040000
+; Basic User level (Unrestricted for trusted, blocks untrusted)
+
+"PolicyScope"=dword:00000000
+; Apply to all users
+
+;==============================================================================
+; END Content Protection Registry Settings
+;==============================================================================

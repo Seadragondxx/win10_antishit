@@ -1,0 +1,253 @@
+# Content Protection & Malware Blocker for Windows 10
+# Blocks malicious websites, malware distributors, phishing sites, and unsafe content
+# Based on security research and common threat patterns
+# Add these entries to C:\Windows\System32\drivers\etc\hosts
+
+#===================================================================
+# MALWARE & REDIRECT NETWORKS
+#===================================================================
+# Known malware distribution networks
+0.0.0.0 malvertising.com
+0.0.0.0 redirectvoluum.com
+0.0.0.0 propellerads.com
+0.0.0.0 prchecker.info
+0.0.0.0 realsrv.com
+0.0.0.0 tsyndicate.com
+0.0.0.0 trafficjunky.net
+0.0.0.0 trafficjunky.com
+0.0.0.0 plugrush.com
+0.0.0.0 exoclick.com
+0.0.0.0 juicyads.com
+0.0.0.0 adnium.com
+0.0.0.0 epmads.com
+0.0.0.0 ad6media.fr
+0.0.0.0 adxpansion.com
+0.0.0.0 admarket.com
+0.0.0.0 dtscout.com
+0.0.0.0 tsyndicate.com
+0.0.0.0 trafficfactory.biz
+0.0.0.0 traffichaus.com
+0.0.0.0 adsterra.com
+0.0.0.0 hilltopads.com
+0.0.0.0 clickadu.com
+0.0.0.0 popads.net
+0.0.0.0 popcash.net
+0.0.0.0 popunder.net
+0.0.0.0 adcash.com
+0.0.0.0 a-ads.com
+0.0.0.0 propeller-tracking.com
+
+#===================================================================
+# BROWSER HIJACKERS & AUTO-DOWNLOAD MALWARE
+#===================================================================
+0.0.0.0 browsersafeguard.com
+0.0.0.0 search-operator.com
+0.0.0.0 findwide.com
+0.0.0.0 awesomehp.com
+0.0.0.0 websearch.searchiseasy.info
+0.0.0.0 isearch.omiga-plus.com
+0.0.0.0 sweet-page.com
+0.0.0.0 webssearches.com
+0.0.0.0 istart.webssearches.com
+0.0.0.0 mystartsearch.com
+0.0.0.0 search.conduit.com
+0.0.0.0 search.babylon.com
+0.0.0.0 babylon.com
+0.0.0.0 delta-homes.com
+0.0.0.0 qone8.com
+0.0.0.0 v9.com
+0.0.0.0 portaldosites.com
+0.0.0.0 sanity-check-site.com
+0.0.0.0 download-provider.com
+0.0.0.0 fake-codec-update.com
+0.0.0.0 video-player-update.com
+0.0.0.0 flash-player-upgrade.com
+
+#===================================================================
+# FAKE ANTIVIRUS & SCAREWARE
+#===================================================================
+0.0.0.0 securityessentials2011.com
+0.0.0.0 xpantivirus2012.com
+0.0.0.0 virusprotection2011.com
+0.0.0.0 antivirusxp.com
+0.0.0.0 antiviruspc.com
+0.0.0.0 your-pc-has-virus.com
+0.0.0.0 windows-security-alert.com
+0.0.0.0 microsoft-security-alert.com
+0.0.0.0 pc-defender-plus.com
+0.0.0.0 system-care-antivirus.com
+0.0.0.0 total-antivirus-defender.com
+
+#===================================================================
+# PHISHING & CREDENTIAL THEFT
+#===================================================================
+0.0.0.0 secure-paypal-verify.com
+0.0.0.0 amazon-account-verify.com
+0.0.0.0 microsoft-account-recovery.com
+0.0.0.0 facebook-security-check.com
+0.0.0.0 google-account-recovery.com
+0.0.0.0 netflix-billing-update.com
+0.0.0.0 apple-id-verification.com
+0.0.0.0 paypal-secure-login.com
+
+#===================================================================
+# CRYPTO SCAMS & MINING MALWARE
+#===================================================================
+0.0.0.0 coinhive.com
+0.0.0.0 coin-hive.com
+0.0.0.0 gus.host
+0.0.0.0 jsecoin.com
+0.0.0.0 cloudcoins.co
+0.0.0.0 cryptoloot.pro
+0.0.0.0 crypto-loot.com
+0.0.0.0 monerominer.rocks
+0.0.0.0 webminepool.com
+0.0.0.0 ppoi.org
+0.0.0.0 minero.cc
+0.0.0.0 projectpoi.com
+0.0.0.0 cookiescript.info
+0.0.0.0 cookieconsent.com
+0.0.0.0 afminer.com
+0.0.0.0 bmst.pw
+0.0.0.0 kickass.cd
+
+#===================================================================
+# AGGRESSIVE POP-UP & NOTIFICATION SPAM
+#===================================================================
+0.0.0.0 push-notification.live
+0.0.0.0 browser-notification.com
+0.0.0.0 notification-center.com
+0.0.0.0 web-push-notifications.com
+0.0.0.0 allow-notifications.com
+0.0.0.0 click-to-continue.com
+0.0.0.0 verify-you-are-human.com
+0.0.0.0 captcha-verify.com
+0.0.0.0 human-verification.com
+0.0.0.0 robot-check.com
+0.0.0.0 video-captcha.com
+
+#===================================================================
+# FAKE DOWNLOAD BUTTONS & FAKE CODEC SITES
+#===================================================================
+0.0.0.0 downloadnow.com
+0.0.0.0 download-now-free.com
+0.0.0.0 freecodecpack.com
+0.0.0.0 codec-installer.com
+0.0.0.0 video-codec-required.com
+0.0.0.0 media-player-installer.com
+0.0.0.0 flash-update-required.com
+0.0.0.0 player-upgrade.com
+0.0.0.0 videoplayersetup.com
+
+#===================================================================
+# MALICIOUS REDIRECTORS & LINK SHORTENERS
+#===================================================================
+0.0.0.0 bc.vc
+0.0.0.0 adf.ly
+0.0.0.0 j.gs
+0.0.0.0 q.gs
+0.0.0.0 u.bb
+0.0.0.0 ay.gy
+0.0.0.0 atominik.com
+0.0.0.0 tinyurl.ru
+0.0.0.0 urle.co
+0.0.0.0 123link.pw
+
+#===================================================================
+# TRACKING & FINGERPRINTING NETWORKS
+#===================================================================
+0.0.0.0 doubleclick.net
+0.0.0.0 google-analytics.com
+0.0.0.0 googletagmanager.com
+0.0.0.0 scorecardresearch.com
+0.0.0.0 quantserve.com
+0.0.0.0 2mdn.net
+0.0.0.0 moatads.com
+0.0.0.0 advertising.com
+0.0.0.0 adnxs.com
+0.0.0.0 adsrvr.org
+0.0.0.0 adform.net
+0.0.0.0 criteo.com
+0.0.0.0 criteo.net
+0.0.0.0 rubiconproject.com
+0.0.0.0 openx.net
+0.0.0.0 pubmatic.com
+0.0.0.0 taboola.com
+0.0.0.0 outbrain.com
+0.0.0.0 revcontent.com
+0.0.0.0 mgid.com
+0.0.0.0 bidswitch.net
+0.0.0.0 contextweb.com
+0.0.0.0 smartadserver.com
+0.0.0.0 yieldlab.net
+0.0.0.0 appnexus.com
+0.0.0.0 casalemedia.com
+
+#===================================================================
+# FAKE TECH SUPPORT SCAMS
+#===================================================================
+0.0.0.0 call-microsoft-support.com
+0.0.0.0 windows-support-center.com
+0.0.0.0 microsoft-tech-help.com
+0.0.0.0 your-computer-infected.com
+0.0.0.0 call-now-support.com
+0.0.0.0 computer-error-fix.com
+0.0.0.0 windows-critical-error.com
+0.0.0.0 system-alert-warning.com
+
+#===================================================================
+# MOBILE REDIRECTORS & APP INSTALL SPAM
+#===================================================================
+0.0.0.0 mobvista.com
+0.0.0.0 appsflyer.com
+0.0.0.0 adjust.com
+0.0.0.0 branch.io
+0.0.0.0 app-measurement.com
+0.0.0.0 install-app-now.com
+0.0.0.0 get-mobile-app.com
+0.0.0.0 download-our-app.com
+
+#===================================================================
+# ADWARE & BUNDLEWARE DISTRIBUTORS
+#===================================================================
+0.0.0.0 installcore.com
+0.0.0.0 installmonetizer.com
+0.0.0.0 somoto.com
+0.0.0.0 vittalia.com
+0.0.0.0 installiq.com
+0.0.0.0 domaliq.com
+0.0.0.0 installdaddy.com
+0.0.0.0 bundlore.com
+0.0.0.0 opencandy.com
+0.0.0.0 conduit.com
+0.0.0.0 mindspark.com
+0.0.0.0 ask.com
+0.0.0.0 search.ask.com
+
+#===================================================================
+# UNWANTED AUTO-PLAY VIDEO ADS
+#===================================================================
+0.0.0.0 videoadex.com
+0.0.0.0 video-ad-network.com
+0.0.0.0 streamads.com
+0.0.0.0 autoplay-ads.com
+0.0.0.0 video-monetization.com
+
+#===================================================================
+# CLICKBAIT & FAKE NEWS SITES
+#===================================================================
+0.0.0.0 clickbait-central.com
+0.0.0.0 you-wont-believe.com
+0.0.0.0 shocking-news-today.com
+0.0.0.0 viral-content-hub.com
+
+#===================================================================
+# UNSAFE FILE SHARING & PIRACY MALWARE
+#===================================================================
+0.0.0.0 download-crack.com
+0.0.0.0 keygen-serial.com
+0.0.0.0 crack-patch.com
+0.0.0.0 free-software-crack.com
+0.0.0.0 serialnumber.org
+
+# End Content Protection & Malware Blocker
